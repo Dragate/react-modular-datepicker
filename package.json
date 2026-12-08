@@ -2,7 +2,7 @@
   "name": "react-modular-datepicker-monorepo",
   "private": true,
   "scripts": {
-    "dev": "pnpm run -p \"/^dev:.*/\"",
+    "dev": "pnpm \"/^dev:.*/\"",
     "dev:rmd": "pnpm --filter react-modular-datepicker dev",
     "dev:docs": "pnpm --filter docs dev",
     "build:rmd": "pnpm --filter react-modular-datepicker build",
