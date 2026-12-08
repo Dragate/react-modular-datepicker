@@ -1,12 +1,8 @@
 import dayjs from 'dayjs';
 import type { Dayjs } from 'dayjs';
-import isBetween from 'dayjs/plugin/isBetween';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
 import localeData from 'dayjs/plugin/localeData';
 import type { DateAdapter } from '../types';
 
-dayjs.extend(isBetween);
-dayjs.extend(customParseFormat);
 dayjs.extend(localeData);
 
 export class DayjsAdapter implements DateAdapter<Dayjs> {
