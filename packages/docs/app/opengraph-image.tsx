@@ -146,12 +146,12 @@ export default async function Image() {
               letterSpacing: '-0.02em',
             }}
           >
-            React Modular <span style={{ color: '#c5a059' }}>Datepicker</span>
+            React Modular <span style={{ color: '#c5a059', marginLeft: '6px' }}>Datepicker</span>
           </h1>
 
           <p
             style={{
-              fontSize: '24px',
+              fontSize: '26px',
               color: '#9ca3af',
               margin: '0 0 28px 0',
               lineHeight: 1.5,
@@ -170,7 +170,7 @@ export default async function Image() {
                   color: '#e5e7eb',
                   padding: '9px 18px',
                   borderRadius: '8px',
-                  fontSize: '18px',
+                  fontSize: '19px',
                   fontWeight: 500,
                   marginRight: '12px',
                   marginBottom: '12px',
