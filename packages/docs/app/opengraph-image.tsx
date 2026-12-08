@@ -98,7 +98,7 @@ export default async function Image() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            maxWidth: '630px',
+            maxWidth: '650px',
           }}
         >
           {/* Logo Badge */}
@@ -170,7 +170,7 @@ export default async function Image() {
                   color: '#e5e7eb',
                   padding: '9px 18px',
                   borderRadius: '8px',
-                  fontSize: '19px',
+                  fontSize: '20px',
                   fontWeight: 500,
                   marginRight: '12px',
                   marginBottom: '12px',
@@ -202,6 +202,7 @@ export default async function Image() {
               borderRadius: '14px',
               padding: '18px',
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2)',
+              transform: 'scale(1.1)',
             }}
           >
             {/* Header */}
