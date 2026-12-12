@@ -1,9 +1,9 @@
 # react-modular-datepicker
 
-[![npm version](https://img.shields.io/npm/v/react-modular-datepicker)](https://www.npmjs.com/package/react-modular-datepicker)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/react-modular-datepicker)](https://bundlephobia.com/package/react-modular-datepicker)
+[![npm version](https://badgen.net/npm/v/react-modular-datepicker)](https://www.npmjs.com/package/react-modular-datepicker)
+[![bundle size](https://badgen.net/bundlephobia/minzip/react-modular-datepicker)](https://bundlephobia.com/package/react-modular-datepicker)
 [![CI](https://github.com/Dragate/react-modular-datepicker/actions/workflows/ci.yml/badge.svg)](https://github.com/Dragate/react-modular-datepicker/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/react-modular-datepicker)](https://github.com/Dragate/react-modular-datepicker/blob/main/LICENSE)
+[![license](https://badgen.net/npm/license/react-modular-datepicker)](https://github.com/Dragate/react-modular-datepicker/blob/main/LICENSE)
 
 A modular, lightweight, and type-safe React datepicker library. Whether you need a fully-featured calendar component or a headless hook to build your own UI, `react-modular-datepicker` has you covered.
 
