@@ -18,6 +18,15 @@ Run commands from the repository root:
 
 Prefer these existing workspace scripts over adding tooling for the same tasks.
 
+## Coding guidelines
+
+- Make the smallest complete change that solves the request. Avoid unrequested options, abstractions, and future-proofing.
+- Follow existing project patterns and prefer platform features or installed dependencies over adding new packages for small tasks.
+- Before editing, inspect affected code and identify relevant callers, tests, configuration, and public exports.
+- For bug fixes, trace all uses of the affected behavior and fix the root cause where it is shared.
+- Preserve validation, error handling, accessibility, and existing public behavior unless the task calls for changing them.
+- Add comments only to explain non-obvious reasons; avoid comments that restate the code.
+
 ## Pull requests
 
 - Target the `main` branch. Pull requests are squash-merged.
