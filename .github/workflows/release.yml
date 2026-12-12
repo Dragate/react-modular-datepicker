@@ -1,15 +1,9 @@
 on:
   workflow_dispatch:
     inputs:
-      releaseType:
-        description: Release stable or canary?
-        required: true
-        type: choice
-        options:
-          - canary
-          - stable
       semverType:
-        description: semver type?
+        description: Semantic version change?
+        required: true
         type: choice
         options:
           - patch
@@ -24,17 +18,18 @@ name: Release
 
 env:
   SEMVER_TYPE: ${{ github.event.inputs.semverType }}
-  RELEASE_TYPE: ${{ github.event.inputs.releaseType }}
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
     - uses: pnpm/action-setup@v6
       with:
         version: 11
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@v7
       with:
         node-version: 22
         cache: 'pnpm'
@@ -52,11 +47,11 @@ jobs:
       run: node ./scripts/bump-version.js
     - name: Push version commit
       run: |
-        git push origin ${GITHUB_REF#refs/heads/}
+        git push origin "HEAD:refs/heads/${GITHUB_REF#refs/heads/}"
         git push origin --tags
     - name: Create release
-      run: gh release create v${{ steps.bump.outputs.version }} --target ${GITHUB_REF#refs/heads/} --generate-notes ${{ github.event.inputs.releaseType == 'canary' && '--prerelease' || '' }}
+      run: gh release create v${{ steps.bump.outputs.version }} --target ${GITHUB_REF#refs/heads/} --generate-notes --notes-start-tag "${{ steps.bump.outputs.notesStartTag }}" ${{ steps.bump.outputs.releaseType == 'canary' && '--prerelease' || '' }}
       env:
         GH_TOKEN: ${{ github.token }}
     - name: Publish package
-      run: pnpm --filter react-modular-datepicker publish --provenance --no-git-checks --access public ${{ github.event.inputs.releaseType != 'stable' && format('--tag {0}', github.event.inputs.releaseType) || '' }}
+      run: pnpm --filter react-modular-datepicker publish --provenance --no-git-checks --access public ${{ steps.bump.outputs.releaseType == 'canary' && '--tag canary' || '' }}
