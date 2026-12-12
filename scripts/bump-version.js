@@ -48,10 +48,14 @@ const latestBranchCanaryTag = sortByVersion(branchTags.filter(({ version: tagVer
     const prerelease = semver.prerelease(tagVersion)
     return prerelease && prerelease.includes('canary')
 }))[0]
-// Stable notes start at the latest stable tag; canary notes continue from the last canary on this branch.
+// Canary notes start at the stable baseline until this branch has a newer canary.
+const latestCanaryNotesTag = latestBranchCanaryTag
+    && (!latestStableTag || semver.gt(latestBranchCanaryTag.version, latestStableTag.version))
+    ? latestBranchCanaryTag
+    : latestStableTag
 const notesStartTag = releaseType === 'stable'
     ? latestStableTag?.tag
-    : latestBranchCanaryTag?.tag || latestStableTag?.tag
+    : latestCanaryNotesTag?.tag
 const baseVersions = [latestStableTag?.version]
 
 if (releaseType === 'canary') {

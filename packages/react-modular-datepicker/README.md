@@ -1,5 +1,10 @@
 # react-modular-datepicker
 
+[![npm version](https://img.shields.io/npm/v/react-modular-datepicker)](https://www.npmjs.com/package/react-modular-datepicker)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/react-modular-datepicker)](https://bundlephobia.com/package/react-modular-datepicker)
+[![CI](https://github.com/Dragate/react-modular-datepicker/actions/workflows/ci.yml/badge.svg)](https://github.com/Dragate/react-modular-datepicker/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/react-modular-datepicker)](https://github.com/Dragate/react-modular-datepicker/blob/main/LICENSE)
+
 A modular, lightweight, and type-safe React datepicker library. Whether you need a fully-featured calendar component or a headless hook to build your own UI, `react-modular-datepicker` has you covered.
 
 <p align="center">
@@ -80,45 +85,9 @@ export function CustomCalendar() {
 
 ---
 
-## Documentation & Recipes
+## Contributing
 
-For full API reference, recipes, and interactive demos, check out the documentation package in `packages/docs`.
-
-To run the documentation site locally:
-```bash
-pnpm run dev
-```
-
----
-
-## Development
-
-### Installation
-
-```bash
-pnpm install
-```
-
-### Development Server
-
-Start watching for library changes and run the documentation app:
-```bash
-pnpm run dev
-```
-
-### Testing
-
-Run unit and end-to-end tests:
-```bash
-pnpm run test
-```
-
-### Building
-
-Build the package and documentation:
-```bash
-pnpm run build
-```
+See the [contributing guide](https://github.com/Dragate/react-modular-datepicker/blob/main/.github/CONTRIBUTING.md) for project setup, development commands, testing, and contribution guidelines.
 
 ---
 

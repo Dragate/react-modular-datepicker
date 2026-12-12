@@ -5,7 +5,8 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What kind of issue did you encounter?
+      label: What happened?
+      description: Describe the issue you encountered.
     validations:
       required: true
 
@@ -14,10 +15,6 @@ body:
     attributes:
       label: Steps to reproduce
       description: Include a small code example or reproduction link if possible.
-      placeholder: |
-        1. Set up the datepicker with...
-        2. Call or click...
-        3. Observe...
     validations:
       required: true
 
@@ -25,6 +22,7 @@ body:
     id: expected
     attributes:
       label: How did you expect the library to behave here?
+      description: Describe what you expected to happen.
 
   - type: textarea
     id: additional-context
