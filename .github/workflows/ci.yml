@@ -5,6 +5,23 @@ on:
     branches: [main]
 
 jobs:
+  conventional-pr-title:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|chore)(\([^()]+\))?!?: .+'
+          if [[ "$PR_TITLE" =~ $pattern ]]; then
+            printf 'Pull request title follows Conventional Commits.\n'
+          else
+            printf 'Invalid pull request title: %s\n' "$PR_TITLE"
+            printf 'Expected: <type>[optional scope][!]: <description>\n'
+            exit 1
+          fi
+
   test:
     runs-on: ubuntu-latest
     steps:

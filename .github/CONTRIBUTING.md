@@ -38,6 +38,8 @@ Library behavior changes should include tests where appropriate. Documentation c
 
 ## Open a pull request
 
+- Use a Conventional Commit title with one of four types: `feat`, `fix`, `docs`, or `chore`. For example: `feat(calendar): add keyboard navigation`, `fix: handle an empty date range`, or `docs: clarify setup`. Scope and breaking marker `!` are optional.
+- When squash-merging, use the pull request title as the commit title. Individual commits do not need to follow this format.
 - Open pull requests against the `main` branch.
 - Use a focused branch and keep the change centered on one issue or improvement.
 - Explain what changed and why; link the related issue when there is one.
