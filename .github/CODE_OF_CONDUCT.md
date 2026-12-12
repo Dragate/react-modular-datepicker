@@ -27,4 +27,3 @@ If someone behaves in a way that violates this code, or you have a concern about
 
 The maintainer will review reports and handle them as privately as practical. Depending on the situation, they may remove content, issue a warning, or restrict someone's participation temporarily or permanently. If your report concerns the maintainer, use GitHub's report feature or contact GitHub Support.
 
-This code is adapted for this project from the community standards established by the Contributor Covenant.

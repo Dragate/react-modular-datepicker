@@ -5,7 +5,7 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What kind of issues did you encounter?
+      label: What kind of issue did you encounter?
     validations:
       required: true
 
@@ -30,4 +30,4 @@ body:
     id: additional-context
     attributes:
       label: Additional context
-      description: Add a code sample, reproduction link, screenshot, or anything else that may help.
+      description: Add a code sample, reproduction link, screenshot, library version, or anything else that may help.
