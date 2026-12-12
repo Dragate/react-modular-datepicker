@@ -1,7 +1,7 @@
 # react-modular-datepicker
 
-[![npm version](https://badgen.net/npm/v/react-modular-datepicker?color=212121&labelColor=c5a059)](https://www.npmjs.com/package/react-modular-datepicker)
-[![license](https://badgen.net/npm/license/react-modular-datepicker?color=212121&labelColor=c5a059)](https://github.com/Dragate/react-modular-datepicker/blob/main/LICENSE)
+[![npm version](https://badgen.net/npm/v/react-modular-datepicker?color=212121)](https://www.npmjs.com/package/react-modular-datepicker)
+[![license](https://badgen.net/npm/license/react-modular-datepicker?color=212121)](https://github.com/Dragate/react-modular-datepicker/blob/main/LICENSE)
 
 A modular, lightweight, and type-safe React datepicker library. Whether you need a fully-featured calendar component or a headless hook to build your own UI, `react-modular-datepicker` has you covered.
 
