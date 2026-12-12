@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible problem with react-modular-datepicker
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What kind of issues did you encounter?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a small code example or reproduction link if possible.
+      placeholder: |
+        1. Set up the datepicker with...
+        2. Call or click...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: How did you expect the library to behave here?
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Add a code sample, reproduction link, screenshot, or anything else that may help.
