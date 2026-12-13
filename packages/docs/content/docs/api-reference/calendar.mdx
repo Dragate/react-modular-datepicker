@@ -40,7 +40,7 @@ Pass `selected` to control the selection. If `selected` is omitted, `defaultSele
 | `classNames` | `CalendarClassNames` | `undefined` | Custom classes for calendar elements and date-cell states. |
 | `locale` | `string` | `undefined` | Locale used for month names, weekday names, and accessible date labels. Import the corresponding Day.js locale before using it. |
 | `translations` | `Partial<Translations>` | `undefined` | Overrides for month names, weekday names, and calendar navigation labels. |
-| `header` | `React.ReactNode \| ((props: HeaderProps) => React.ReactNode)` | `undefined` | Content or a render function for content above the month calendars. The render function receives calendar data, navigation helpers, view controls, labels, and class names. `HeaderProps` is inferred and is not exported from the package root. |
+| `header` | `React.ReactNode \| ((props: HeaderProps) => React.ReactNode)` | `undefined` | Content or a render function for content above the month calendars. The render function receives calendar data, navigation helpers, view controls, and labels. `HeaderProps` is inferred and is not exported from the package root. |
 | `footer` | `React.ReactNode` | `undefined` | Content rendered below the month calendars. |
 | `getDayProps` | `(dateObj: DateObj) => Record<string, unknown>` | `undefined` | Returns additional props or attributes for a date cell, such as a `data-tooltip` attribute. This does not replace the date-cell renderer. |
 
