@@ -11,7 +11,6 @@
     --color-fd-primary: #c5a059;
 }
 
-/* Passive background animations */
 @keyframes float-orb-1 {
     0%, 100% {
         transform: translate(0px, 0px) scale(1);
@@ -49,4 +48,12 @@
 
 .bg-orb-3 {
     animation: float-orb-3 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-orb-1,
+    .bg-orb-2,
+    .bg-orb-3 {
+        animation: none;
+    }
 }

@@ -1,136 +1,134 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Code2,
-  Feather,
-  Layers,
-  Palette,
-} from 'lucide-react';
-import Image from 'next/image';
+import { ArrowRight, CheckCircle2, Code2, Palette, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
-import Demo from "./demo";
+import ApiCodeExample from './api-code-example';
+import Demo from './demo';
+import InstallCommand from './install-command';
+
+const sellingPoints = [
+  'Single, range & multi modes',
+  'WAI-ARIA grid',
+  'Locales & RTL',
+];
 
 export default function HomePage() {
   return (
-    <div className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col items-center justify-between">
-      {/* Passive animated background gradient orbs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10">
-        <div className="bg-orb-1 absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#c5a059]/15 blur-3xl opacity-70" />
-        <div className="bg-orb-2 absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-[#c5a059]/10 blur-3xl opacity-60" />
-        <div className="bg-orb-3 absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl opacity-50" />
-      </div>
-
-      <main className="w-full max-w-6xl mx-auto px-4 py-12 md:py-20 flex flex-col items-center text-center">
-        {/* Version Badge */}
-        <a
-          href="https://www.npmjs.com/package/react-modular-datepicker"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold bg-[#c5a059]/10 border border-[#c5a059]/30 text-[#c5a059] mb-8 shadow-sm hover:bg-[#c5a059]/20 transition-colors cursor-pointer"
-        >
-          <Image src="/icon0.svg" alt="logo" width={18} height={18} className="w-4 h-4" />
-          <span>react-modular-datepicker</span>
-        </a>
-
-        {/* Hero Title */}
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-fd-foreground max-w-4xl leading-[1.1]">
-          Modular, Lightweight & <span className="text-[#c5a059]">Type-Safe</span> Datepicker
-        </h1>
-
-        {/* Hero Subtitle */}
-        <p className="text-base sm:text-lg md:text-xl text-fd-muted-foreground mb-10 max-w-2xl leading-relaxed">
-          Build date range pickers, single selection calendars, or headless custom layouts for React.
-          Customizable styling, single/range modes, and localized calendars.
-        </p>
-
-        {/* Call-to-action Buttons */}
-        <div className="flex flex-wrap gap-4 justify-center mb-16">
-          <Link
-            href="/docs/"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-[#c5a059] text-black hover:bg-[#c5a059]/90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-lg shadow-[#c5a059]/25"
-          >
-            <span>Get Started</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-
-          <Link
-            href="/docs/recipes/basic"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 border border-fd-border"
-          >
-            <Code2 className="w-4 h-4 text-[#c5a059]" />
-            <span>Explore Demos</span>
-          </Link>
+    <main className="w-full flex-1">
+      <section className="relative overflow-hidden border-b border-fd-border/70 bg-white dark:bg-[#131316]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="bg-orb-1 absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#c5a059]/15 blur-3xl" />
+          <div className="bg-orb-2 absolute -bottom-28 right-8 h-96 w-96 rounded-full bg-[#c5a059]/10 blur-3xl" />
+          <div className="bg-orb-3 absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" />
         </div>
 
-        {/* Interactive Calendar Showcase Section (Two Columns, direct demo rendering) */}
-        <div className="w-full max-w-5xl mb-20 flex flex-col md:flex-row items-center justify-between gap-12 text-left">
-          <div className="flex-1 space-y-4">
-            <h2 className="text-2xl md:text-4xl font-extrabold text-fd-foreground leading-tight">
-              Ready out of the box, <br />
-              fully customizable inside.
-            </h2>
-            <p className="text-sm md:text-base text-fd-muted-foreground leading-relaxed">
-              Full keyboard navigation, accessible WAI-ARIA grid semantics, and seamless theme overriding.
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-fd-foreground sm:text-5xl lg:text-[3.25rem]">
+              Modular, Lightweight &amp; Type-Safe{' '}
+              <span className="text-[#9a752f] dark:text-[#dfb760]">Datepicker</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-fd-muted-foreground">
+              Build date range pickers, single or multiple selection calendars,
+              or headless custom layouts tailored to any React design system.
             </p>
 
-            <ul className="grid grid-cols-2 gap-3 text-xs md:text-sm font-medium text-fd-muted-foreground pt-2">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#c5a059]" />
-                <span>Single & Range mode</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#c5a059]" />
-                <span>WAI-ARIA accessible</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#c5a059]" />
-                <span>RTL Support</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#c5a059]" />
-                <span>Native Date API</span>
-              </li>
+            <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium text-fd-muted-foreground">
+              {sellingPoints.map((point) => (
+                <li key={point} className="flex items-center gap-2">
+                  <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-[#9a752f] dark:text-[#dfb760]" />
+                  <span>{point}</span>
+                </li>
+              ))}
             </ul>
+
+            <div className="mt-7 max-w-xl rounded-2xl border border-fd-border bg-fd-card p-4 shadow-sm">
+              <InstallCommand />
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/docs/"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#c5a059] px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#d2ad68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
+              >
+                Get Started <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/docs/recipes/basic"
+                className="inline-flex items-center gap-2 rounded-lg border border-fd-border bg-fd-card px-5 py-2.5 text-sm font-semibold text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
+              >
+                <Code2 aria-hidden="true" className="h-4 w-4 text-[#9a752f] dark:text-[#dfb760]" />
+                Explore Demos and API
+              </Link>
+            </div>
           </div>
 
-          <div className="flex justify-center items-center">
+          <div className="lg:col-span-5">
             <Demo />
           </div>
         </div>
+      </section>
 
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left w-full">
-          <div className="p-6 rounded-2xl border border-fd-border/70 bg-fd-card/50 backdrop-blur-sm hover:border-[#c5a059]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#c5a059]/5">
-            <div className="p-3 rounded-xl bg-[#c5a059]/10 text-[#c5a059] w-fit mb-4">
-              <Layers className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Headless & Modular</h3>
-            <p className="text-sm text-fd-muted-foreground leading-relaxed">
-              Use the <code className="text-xs bg-fd-muted px-1.5 py-0.5 rounded text-[#c5a059] font-mono">useDates</code> hook for complete architectural control, or <code className="text-xs bg-fd-muted px-1.5 py-0.5 rounded text-[#c5a059] font-mono">Calendar</code> for ready-to-use UI.
+      <section className="bg-fd-background">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <h2 className="max-w-xl text-balance text-3xl font-semibold leading-tight tracking-tight text-fd-foreground sm:text-4xl">
+              <span className="text-[#9a752f] dark:text-[#dfb760]">Ready</span> out of the box, fully{' '}
+              <span className="text-[#9a752f] dark:text-[#dfb760]">customizable</span> inside.
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-fd-muted-foreground">
+              Drop in <code>Calendar</code> for a ready-to-use UI, or compose
+              your own markup with the headless <code>useDates</code> hook.
             </p>
+
+            <div className="mt-6">
+              <ApiCodeExample />
+            </div>
           </div>
 
-          <div className="p-6 rounded-2xl border border-fd-border/70 bg-fd-card/50 backdrop-blur-sm hover:border-[#c5a059]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#c5a059]/5">
-            <div className="p-3 rounded-xl bg-[#c5a059]/10 text-[#c5a059] w-fit mb-4">
-              <Feather className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Lightweight Footprint</h3>
-            <p className="text-sm text-fd-muted-foreground leading-relaxed">
-              Small bundle size keeps date selection lean in React apps.
-            </p>
-          </div>
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            <article className="rounded-xl border border-fd-border bg-fd-card p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
+                  <Code2 aria-hidden="true" className="h-4 w-4" />
+                </span>
+                <h3 className="font-semibold text-fd-foreground">Lightweight Native Date API</h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-fd-muted-foreground">
+                Public values use standard JavaScript <code>Date</code> objects.
+                Month names and weekdays follow the selected locale.
+              </p>
+            </article>
 
-          <div className="p-6 rounded-2xl border border-fd-border/70 bg-fd-card/50 backdrop-blur-sm hover:border-[#c5a059]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#c5a059]/5">
-            <div className="p-3 rounded-xl bg-[#c5a059]/10 text-[#c5a059] w-fit mb-4">
-              <Palette className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Customizable Styling</h3>
-            <p className="text-sm text-fd-muted-foreground leading-relaxed">
-              Style easily with custom CSS, Tailwind CSS, or CSS variables using semantic <code className="text-xs bg-fd-muted px-1.5 py-0.5 rounded text-[#c5a059] font-mono">rmd-*</code> class names.
-            </p>
+            <article className="rounded-xl border border-fd-border bg-fd-card p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
+                  <Palette aria-hidden="true" className="h-4 w-4" />
+                </span>
+                <h3 className="font-semibold text-fd-foreground">
+                  Predictable <code>rmd-*</code> Styling
+                </h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-fd-muted-foreground">
+                Target semantic states like <code>.rmd-day-selected</code> and{' '}
+                <code>.rmd-day-range-between</code>, or override the CSS variables.
+              </p>
+            </article>
+
+            <article className="rounded-xl border border-fd-border bg-fd-card p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
+                  <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+                </span>
+                <h3 className="font-semibold text-fd-foreground">Flexible Constraints &amp; Views</h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-fd-muted-foreground">
+                Enforce <code>minDate</code>, <code>maxDate</code>, and{' '}
+                <code>disabledDates</code>, add custom <code>modifiers</code>, or
+                render multi-month and yearly layouts.
+              </p>
+            </article>
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
