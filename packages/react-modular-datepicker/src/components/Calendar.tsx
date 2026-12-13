@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import clsx from 'clsx';
-import { defaultAdapter } from '../adapters/dayjs';
+import dayjs from '../dayjs';
 import { getTranslations, Translations } from '../i18n';
 import { CalendarClassNames, DateObj } from '../types';
 import { useDates, UseDatesProps } from '../useDates';
@@ -28,7 +28,6 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
     classNames,
     locale,
     translations: customTranslations,
-    adapter = defaultAdapter,
     firstDayOfWeek = 0,
     header,
     footer,
@@ -47,7 +46,7 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
   const dayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const isKeyboardNavigating = useRef<boolean>(false);
 
-  const t = getTranslations(adapter, locale, customTranslations);
+  const t = getTranslations(locale, customTranslations);
   const weekdayNames = t.weekdays;
   const monthNames = t.months;
 
@@ -57,7 +56,7 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
     getForwardProps,
     getDateProps,
     setOffset
-  } = useDates({ ...useDatesProps, adapter, firstDayOfWeek });
+  } = useDates({ ...useDatesProps, firstDayOfWeek });
 
   useEffect(() => {
     if (view === 'days' && daysContainerRef.current) {
@@ -147,20 +146,20 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
   const { month, year } = currentCalendar;
 
   const handleMonthSelect = (newMonth: number) => {
-    const currentMonth = adapter.set(adapter.set(adapter.date(props.date || new Date()), 'year', year), 'month', month);
-    const targetMonth = adapter.set(currentMonth, 'month', newMonth);
-    const baseMonth = adapter.startOf(adapter.date(props.date || new Date()), 'month');
-    const newOffset = adapter.diff(targetMonth, baseMonth, 'month');
+    const currentMonth = dayjs(props.date || new Date()).year(year).month(month);
+    const targetMonth = currentMonth.month(newMonth);
+    const baseMonth = dayjs(props.date || new Date()).startOf('month');
+    const newOffset = targetMonth.diff(baseMonth, 'month');
     setSlideDirection(null);
     setOffset(newOffset);
     setView('days');
   };
 
   const handleYearSelect = (newYear: number) => {
-    const currentMonth = adapter.set(adapter.set(adapter.date(props.date || new Date()), 'year', year), 'month', month);
-    const targetMonth = adapter.set(currentMonth, 'year', newYear);
-    const baseMonth = adapter.startOf(adapter.date(props.date || new Date()), 'month');
-    const newOffset = adapter.diff(targetMonth, baseMonth, 'month');
+    const currentMonth = dayjs(props.date || new Date()).year(year).month(month);
+    const targetMonth = currentMonth.year(newYear);
+    const baseMonth = dayjs(props.date || new Date()).startOf('month');
+    const newOffset = targetMonth.diff(baseMonth, 'month');
     setSlideDirection(null);
     setOffset(newOffset);
     setView('days');
@@ -197,49 +196,49 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
     );
 
     let newDate: Date | null = null;
-    const current = adapter.date(dateObj.date);
+    const current = dayjs(dateObj.date);
 
     switch (e.key) {
       case 'ArrowLeft':
         e.preventDefault();
-        newDate = adapter.toDate(adapter.add(current, isRTL ? 1 : -1, 'day'));
+        newDate = current.add(isRTL ? 1 : -1, 'day').toDate();
         break;
       case 'ArrowRight':
         e.preventDefault();
-        newDate = adapter.toDate(adapter.add(current, isRTL ? -1 : 1, 'day'));
+        newDate = current.add(isRTL ? -1 : 1, 'day').toDate();
         break;
       case 'ArrowUp':
         e.preventDefault();
-        newDate = adapter.toDate(adapter.subtract(current, 7, 'day'));
+        newDate = current.subtract(7, 'day').toDate();
         break;
       case 'ArrowDown':
         e.preventDefault();
-        newDate = adapter.toDate(adapter.add(current, 7, 'day'));
+        newDate = current.add(7, 'day').toDate();
         break;
       case 'Home': {
         e.preventDefault();
-        const currentDayOfWeek = adapter.toDate(current).getDay();
+        const currentDayOfWeek = current.day();
         const diff = (currentDayOfWeek - firstDayOfWeek + 7) % 7;
-        newDate = adapter.toDate(adapter.subtract(current, diff, 'day'));
+        newDate = current.subtract(diff, 'day').toDate();
         break;
       }
       case 'End': {
         e.preventDefault();
-        const currentDayOfWeek = adapter.toDate(current).getDay();
+        const currentDayOfWeek = current.day();
         const diff = 6 - ((currentDayOfWeek - firstDayOfWeek + 7) % 7);
-        newDate = adapter.toDate(adapter.add(current, diff, 'day'));
+        newDate = current.add(diff, 'day').toDate();
         break;
       }
       case 'PageUp': {
         e.preventDefault();
         const unit = e.shiftKey ? 'year' : 'month';
-        newDate = adapter.toDate(adapter.subtract(current, 1, unit));
+        newDate = current.subtract(1, unit).toDate();
         break;
       }
       case 'PageDown': {
         e.preventDefault();
         const unit = e.shiftKey ? 'year' : 'month';
-        newDate = adapter.toDate(adapter.add(current, 1, unit));
+        newDate = current.add(1, unit).toDate();
         break;
       }
       case 'Enter':
@@ -255,9 +254,9 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
       isKeyboardNavigating.current = true;
       setFocusedDate(newDate);
 
-      const baseMonth = adapter.startOf(adapter.date(props.date || new Date()), 'month');
-      const targetMonth = adapter.startOf(adapter.date(newDate), 'month');
-      const newOffset = adapter.diff(targetMonth, baseMonth, 'month');
+      const baseMonth = dayjs(props.date || new Date()).startOf('month');
+      const targetMonth = dayjs(newDate).startOf('month');
+      const newOffset = targetMonth.diff(baseMonth, 'month');
       setOffset(newOffset);
     }
   };
@@ -321,7 +320,6 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
               year={calendar.year}
               minDate={props.minDate}
               maxDate={props.maxDate}
-              adapter={adapter}
               onYearSelect={handleYearSelect}
               classNames={classNames}
             />
@@ -401,11 +399,7 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
                   }
 
                   const dateKey = getDateKey(dateObj.date);
-                  const isFocused = adapter.isSame(
-                    adapter.date(dateObj.date),
-                    adapter.date(currentFocusedDate),
-                    'day'
-                  );
+                  const isFocused = dayjs(dateObj.date).isSame(dayjs(currentFocusedDate), 'day');
 
                   return (
                     <Day
@@ -415,7 +409,6 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
                       dayProps={getDayProps?.(dateObj)}
                       classNames={classNames}
                       tabIndex={isFocused ? 0 : -1}
-                      adapter={adapter}
                       locale={locale}
                       onKeyDown={handleDayKeyDown}
                       onFocus={(dObj) => {

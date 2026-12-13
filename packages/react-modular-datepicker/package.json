@@ -71,20 +71,13 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "dayjs": "^1.11.20",
     "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
-  },
-  "peerDependenciesMeta": {
-    "dayjs": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "dayjs": "^1.11.20",
     "jsdom": "^31.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -95,6 +88,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.20"
   }
 }

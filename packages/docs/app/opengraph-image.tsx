@@ -161,7 +161,7 @@ export default async function Image() {
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
-            {['🏗️ Headless Hook', '🛡️ Type-Safe', '⚡ Pluggable Adapters'].map((tag, idx) => (
+            {['🏗️ Headless Hook', '🛡️ Type-Safe', '⚡ Day.js Powered'].map((tag, idx) => (
               <div
                 key={idx}
                 style={{

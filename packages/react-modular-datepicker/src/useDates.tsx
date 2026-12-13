@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import type { DateAdapter, DateObj, SelectionMode, Calendar } from './types';
-import { defaultAdapter } from './adapters/dayjs';
+import dayjs from './dayjs';
+import type { DateObj, SelectionMode, Calendar } from './types';
 import {
     addMonth,
     composeEventHandlers,
@@ -34,7 +34,7 @@ function getDateProps<E extends { defaultPrevented?: boolean } = React.Synthetic
 }
 
 function getBackProps<E extends { defaultPrevented?: boolean } = React.SyntheticEvent>(
-    { minDate, offsetMonth, handleOffsetChanged, adapter }: { minDate?: Date, offsetMonth: number, handleOffsetChanged: (newOffset: number) => void, adapter: DateAdapter },
+    { minDate, offsetMonth, handleOffsetChanged }: { minDate?: Date, offsetMonth: number, handleOffsetChanged: (newOffset: number) => void },
     {
         onClick,
         offset = 1,
@@ -45,16 +45,16 @@ function getBackProps<E extends { defaultPrevented?: boolean } = React.Synthetic
     return {
         onClick: composeEventHandlers(onClick, () => {
             handleOffsetChanged(
-                offsetMonth - subtractMonth({ calendars, offset, minDate, adapter })
+                offsetMonth - subtractMonth({ calendars, offset, minDate })
             );
         }),
-        disabled: isBackDisabled({ calendars, minDate, adapter }),
+        disabled: isBackDisabled({ calendars, minDate }),
         ...rest
     };
 }
 
 function getForwardProps<E extends { defaultPrevented?: boolean } = React.SyntheticEvent>(
-    { maxDate, offsetMonth, handleOffsetChanged, adapter }: { maxDate?: Date, offsetMonth: number, handleOffsetChanged: (newOffset: number) => void, adapter: DateAdapter },
+    { maxDate, offsetMonth, handleOffsetChanged }: { maxDate?: Date, offsetMonth: number, handleOffsetChanged: (newOffset: number) => void },
     {
         onClick,
         offset = 1,
@@ -65,10 +65,10 @@ function getForwardProps<E extends { defaultPrevented?: boolean } = React.Synthe
     return {
         onClick: composeEventHandlers(onClick, () => {
             handleOffsetChanged(
-                offsetMonth + addMonth({ calendars, offset, maxDate, adapter })
+                offsetMonth + addMonth({ calendars, offset, maxDate })
             );
         }),
-        disabled: isForwardDisabled({ calendars, maxDate, adapter }),
+        disabled: isForwardDisabled({ calendars, maxDate }),
         ...rest
     };
 }
@@ -87,7 +87,6 @@ export interface UseDatesProps<E extends { defaultPrevented?: boolean } = React.
     defaultSelected?: Date | Date[] | { start?: Date, end?: Date } | null;
     modifiers?: Record<string, (date: Date, month: number, year: number) => boolean>;
     selectionMode?: SelectionMode;
-    adapter?: DateAdapter;
     onChange?: (selected: Date | Date[] | { start?: Date, end?: Date } | null) => void;
     onMonthChange?: (dates: Date[]) => void;
     onYearChange?: (date: Date) => void;
@@ -107,7 +106,6 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
     defaultSelected,
     modifiers,
     selectionMode = 'single',
-    adapter = defaultAdapter,
     onChange,
     onMonthChange,
     onYearChange
@@ -119,7 +117,7 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
         Date | Date[] | { start?: Date; end?: Date } | null | undefined
     >(defaultSelected ?? null);
 
-    if (!adapter.isSame(adapter.date(prevDate), adapter.date(date), 'day')) {
+    if (!dayjs(prevDate).isSame(dayjs(date), 'day')) {
         setPrevDate(date);
         if (!isOffsetControlled(offset)) {
             setStateOffset(0);
@@ -137,15 +135,15 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
         }
         onOffsetChanged(newOffset);
 
-        const startDate = adapter.add(adapter.startOf(adapter.date(date), 'month'), newOffset, 'month');
+        const startDate = dayjs(date).startOf('month').add(newOffset, 'month');
         const firstDays = Array.from({ length: monthsToDisplay }, (_, i) =>
-            adapter.toDate(adapter.startOf(adapter.add(startDate, i, 'month'), 'month'))
+            startDate.add(i, 'month').startOf('month').toDate()
         );
         onMonthChange?.(firstDays);
 
-        const newDate = adapter.toDate(startDate);
+        const newDate = startDate.toDate();
         onYearChange?.(newDate);
-    }, [offset, onOffsetChanged, date, adapter, monthsToDisplay, onMonthChange, onYearChange]);
+    }, [offset, onOffsetChanged, date, monthsToDisplay, onMonthChange, onYearChange]);
 
     const handleDateSelected = useCallback((dateObj: DateObj, event: E) => {
         onDateSelected?.(dateObj, event);
@@ -159,11 +157,11 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
                 ? effectiveSelected
                 : (effectiveSelected instanceof Date ? [effectiveSelected] : []);
             const isAlreadySelected = currentSelected.some(d =>
-                adapter.isSame(adapter.date(d), adapter.date(dateObj.date), 'day')
+                dayjs(d).isSame(dayjs(dateObj.date), 'day')
             );
             if (isAlreadySelected) {
                 nextSelected = currentSelected.filter(d =>
-                    !adapter.isSame(adapter.date(d), adapter.date(dateObj.date), 'day')
+                    !dayjs(d).isSame(dayjs(dateObj.date), 'day')
                 );
             } else {
                 nextSelected = [...currentSelected, dateObj.date];
@@ -175,7 +173,7 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
             if (!range.start || (range.start && range.end)) {
                 nextSelected = { start: dateObj.date, end: undefined };
             } else {
-                if (adapter.isBefore(adapter.date(dateObj.date), adapter.date(range.start), 'day')) {
+                if (dayjs(dateObj.date).isBefore(dayjs(range.start), 'day')) {
                     nextSelected = { start: dateObj.date, end: range.start };
                 } else {
                     nextSelected = { start: range.start, end: dateObj.date };
@@ -188,7 +186,7 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
         }
 
         onChange?.(nextSelected);
-    }, [onDateSelected, onChange, selectionMode, effectiveSelected, isControlled, adapter]);
+    }, [onDateSelected, onChange, selectionMode, effectiveSelected, isControlled]);
 
     const calendars = getCalendars({
         date,
@@ -200,7 +198,6 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
         maxDate,
         offset: offsetMonth,
         firstDayOfWeek,
-        adapter,
         selectionMode,
         hoveredDate
     });
@@ -224,14 +221,12 @@ export function useDates<E extends { defaultPrevented?: boolean } = React.Synthe
         getBackProps: getBackProps.bind(null, {
             minDate,
             offsetMonth,
-            handleOffsetChanged,
-            adapter
+            handleOffsetChanged
         }),
         getForwardProps: getForwardProps.bind(null, {
             maxDate,
             offsetMonth,
-            handleOffsetChanged,
-            adapter
+            handleOffsetChanged
         }),
         setOffset: handleOffsetChanged
     };

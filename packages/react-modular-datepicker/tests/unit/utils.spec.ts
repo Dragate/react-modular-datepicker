@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'vitest';
-import { defaultAdapter } from 'react-modular-datepicker';
 import {
   addMonth,
   composeEventHandlers,
@@ -71,7 +70,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -93,7 +91,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 3,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -111,7 +108,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -133,7 +129,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'multiple',
     });
 
@@ -153,7 +148,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'range',
     });
 
@@ -180,7 +174,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 2,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'range',
     });
 
@@ -218,7 +211,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -252,7 +244,6 @@ describe('utils: getCalendars and date object creation', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -273,38 +264,37 @@ describe('utils: navigation boundary checks (isBackDisabled / isForwardDisabled)
     monthsToDisplay: 1,
     offset: 0,
     firstDayOfWeek: 0,
-    adapter: defaultAdapter,
     selectionMode: 'single',
   });
 
   test('isBackDisabled returns false if minDate is not provided or earlier than current month', () => {
-    expect(isBackDisabled({ calendars, adapter: defaultAdapter })).toBe(false);
+    expect(isBackDisabled({ calendars })).toBe(false);
 
     const earlierMin = new Date(2025, 2, 1); // March 2025
-    expect(isBackDisabled({ calendars, minDate: earlierMin, adapter: defaultAdapter })).toBe(false);
+    expect(isBackDisabled({ calendars, minDate: earlierMin })).toBe(false);
   });
 
   test('isBackDisabled returns true when calendars first day is same month or before minDate', () => {
     const sameMonthMin = new Date(2025, 4, 10); // May 2025
-    expect(isBackDisabled({ calendars, minDate: sameMonthMin, adapter: defaultAdapter })).toBe(true);
+    expect(isBackDisabled({ calendars, minDate: sameMonthMin })).toBe(true);
 
     const laterMin = new Date(2025, 6, 1); // July 2025
-    expect(isBackDisabled({ calendars, minDate: laterMin, adapter: defaultAdapter })).toBe(true);
+    expect(isBackDisabled({ calendars, minDate: laterMin })).toBe(true);
   });
 
   test('isForwardDisabled returns false if maxDate is not provided or after current month', () => {
-    expect(isForwardDisabled({ calendars, adapter: defaultAdapter })).toBe(false);
+    expect(isForwardDisabled({ calendars })).toBe(false);
 
     const futureMax = new Date(2025, 7, 1); // August 2025
-    expect(isForwardDisabled({ calendars, maxDate: futureMax, adapter: defaultAdapter })).toBe(false);
+    expect(isForwardDisabled({ calendars, maxDate: futureMax })).toBe(false);
   });
 
   test('isForwardDisabled returns true when calendars last day is same month or after maxDate', () => {
     const sameMonthMax = new Date(2025, 4, 20); // May 2025
-    expect(isForwardDisabled({ calendars, maxDate: sameMonthMax, adapter: defaultAdapter })).toBe(true);
+    expect(isForwardDisabled({ calendars, maxDate: sameMonthMax })).toBe(true);
 
     const earlierMax = new Date(2025, 2, 1); // March 2025
-    expect(isForwardDisabled({ calendars, maxDate: earlierMax, adapter: defaultAdapter })).toBe(true);
+    expect(isForwardDisabled({ calendars, maxDate: earlierMax })).toBe(true);
   });
 });
 
@@ -315,26 +305,25 @@ describe('utils: subtractMonth and addMonth', () => {
     monthsToDisplay: 1,
     offset: 0,
     firstDayOfWeek: 0,
-    adapter: defaultAdapter,
     selectionMode: 'single',
   });
 
   test('returns normal offset when boundaries are not breached', () => {
-    expect(subtractMonth({ calendars, offset: 1, adapter: defaultAdapter })).toBe(1);
-    expect(addMonth({ calendars, offset: 1, adapter: defaultAdapter })).toBe(1);
+    expect(subtractMonth({ calendars, offset: 1 })).toBe(1);
+    expect(addMonth({ calendars, offset: 1 })).toBe(1);
   });
 
   test('clamps offset when minDate is reached', () => {
     const minDate = new Date(2025, 3, 10); // April 2025 (1 month before May)
     // Attempting to jump back 3 months should be clamped to difference (1 month)
-    const result = subtractMonth({ calendars, offset: 3, minDate, adapter: defaultAdapter });
+    const result = subtractMonth({ calendars, offset: 3, minDate });
     expect(result).toBe(1);
   });
 
   test('clamps offset when maxDate is reached', () => {
     const maxDate = new Date(2025, 6, 10); // July 2025 (2 months after May)
     // Attempting to jump forward 5 months should be clamped to difference (2 months)
-    const result = addMonth({ calendars, offset: 5, maxDate, adapter: defaultAdapter });
+    const result = addMonth({ calendars, offset: 5, maxDate });
     expect(result).toBe(2);
   });
 });

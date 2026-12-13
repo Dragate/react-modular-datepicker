@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'vitest';
-import { defaultAdapter } from 'react-modular-datepicker';
 import { getDefaults, getTranslations } from 'react-modular-datepicker';
 
 describe('i18n module', () => {
@@ -27,7 +26,7 @@ describe('i18n module', () => {
       months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
     };
 
-    const translations = getTranslations(defaultAdapter, undefined, custom);
+    const translations = getTranslations(undefined, custom);
     expect(translations.back).toBe('Anterior');
     expect(translations.forward).toBe('Siguiente');
     expect(translations.months[0]).toBe('Ene');

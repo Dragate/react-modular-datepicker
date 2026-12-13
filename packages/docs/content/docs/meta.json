@@ -4,7 +4,7 @@
     "index",
     "---Core Concepts---",
     "core-concepts/architecture",
-    "core-concepts/adapters",
+    "core-concepts/date-handling",
     "core-concepts/styling",
     "---API Reference---",
     "api-reference/calendar",
@@ -25,7 +25,6 @@
     "recipes/custom-styling",
     "recipes/modifiers",
     "recipes/localization",
-    "recipes/custom-adapter",
     "recipes/headless"
   ]
 }
