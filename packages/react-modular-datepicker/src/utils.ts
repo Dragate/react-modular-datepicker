@@ -1,18 +1,7 @@
 import dayjs from './dayjs';
 import type { Calendar, DateObj, SelectionMode } from './types';
 
-export function composeEventHandlers<E extends { defaultPrevented?: boolean } = React.SyntheticEvent>(
-    ...fns: (((event: E, ...args: unknown[]) => void) | undefined)[]
-) {
-    return (event: E, ...args: unknown[]) =>
-        fns.some(fn => {
-            if (fn) {
-                fn(event, ...args);
-            }
-            return event && event.defaultPrevented;
-        });
-}
-
+export { composeEventHandlers } from './composeEventHandlers';
 
 export function subtractMonth({
     calendars,

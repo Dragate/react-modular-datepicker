@@ -32,6 +32,8 @@ yarn add react-modular-datepicker
 
 > **Note**: Day.js is installed automatically as a dependency. The component accepts and returns native JavaScript `Date` values.
 
+Import the named exports you use from `react-modular-datepicker`. Bundlers that support ESM tree-shaking can omit unused components and utilities. The stylesheet is separate; import it when using the styled components.
+
 ---
 
 ## Quick Start

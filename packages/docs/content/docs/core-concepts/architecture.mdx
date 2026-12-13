@@ -7,6 +7,10 @@ description: Learn how react-modular-datepicker separates date calculation logic
 
 `react-modular-datepicker` is built around a headless-first philosophy. The core selection logic, month generation, grid calculations, navigation states, and date formatting are completely decoupled from the UI rendering layer.
 
+## Import only the features you use
+
+Use named imports from the package root. The ESM build supports tree-shaking, so production bundlers can omit unused components and utilities while keeping one consistent import path. Import the stylesheet separately when using the styled components.
+
 ---
 
 ## Two Ways to Use
@@ -16,6 +20,7 @@ If you want a polished, pre-styled datepicker out of the box, use the `<Calendar
 
 ```tsx
 import { Calendar } from 'react-modular-datepicker';
+import 'react-modular-datepicker/dist/index.css';
 
 <Calendar
   selectionMode="range"

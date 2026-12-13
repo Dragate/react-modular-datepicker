@@ -1,9 +1,9 @@
 import React, { useState, useCallback } from 'react';
 import dayjs from './dayjs';
 import type { DateObj, SelectionMode, Calendar } from './types';
+import { composeEventHandlers } from './composeEventHandlers';
 import {
     addMonth,
-    composeEventHandlers,
     getCalendars,
     isBackDisabled,
     isForwardDisabled,

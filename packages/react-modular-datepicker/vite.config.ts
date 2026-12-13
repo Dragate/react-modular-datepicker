@@ -33,6 +33,7 @@ export default defineConfig({
         index: 'src/index.ts',
         useDates: 'src/useDates.tsx',
         utils: 'src/utils.ts',
+        styles: 'src/styles.ts',
       },
       formats: ['es', 'cjs'],
     },

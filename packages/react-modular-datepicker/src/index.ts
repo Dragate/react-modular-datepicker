@@ -8,5 +8,4 @@ export { MonthSelection } from './components/MonthSelection';
 export { YearSelection } from './components/YearSelection';
 export * from './i18n';
 export * from './classNames';
-import './index.css';
 export { CalendarHeader, ChevronLeftIcon, ChevronRightIcon } from './components/CalendarHeader';
