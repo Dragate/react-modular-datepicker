@@ -1,5 +1,4 @@
-import { DateAdapter } from "./types";
-import { defaultAdapter } from "./adapters/dayjs";
+import dayjs from './dayjs';
 
 export interface Translations {
   months: string[];
@@ -10,10 +9,13 @@ export interface Translations {
   selectYear?: string;
 }
 
-export function getDefaults(adapter: DateAdapter = defaultAdapter, locale?: string): Translations {
+export function getDefaults(locale?: string): Translations {
+  const localeDayjs = locale ? dayjs().locale(locale) : dayjs();
+  const localeData = localeDayjs.localeData();
+
   return {
-    months: adapter.getMonths(locale),
-    weekdays: adapter.getWeekdays(locale),
+    months: localeData.months(),
+    weekdays: localeData.weekdaysShort().map(day => day.toUpperCase()),
     back: 'Previous month',
     forward: 'Next month',
     selectMonth: 'Select month',
@@ -22,10 +24,9 @@ export function getDefaults(adapter: DateAdapter = defaultAdapter, locale?: stri
 }
 
 export function getTranslations(
-    adapter: DateAdapter = defaultAdapter,
     locale?: string,
     custom?: Partial<Translations>
 ): Translations {
-  const base = getDefaults(adapter, locale);
+  const base = getDefaults(locale);
   return { ...base, ...custom };
 }

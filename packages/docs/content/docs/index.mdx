@@ -14,7 +14,7 @@ A modular, lightweight, and type-safe React datepicker library. Whether you need
 ## Key Features
 
 - 🏗️ **Headless & Modular**: Use the `useDates` hook for complete layout control, or the `Calendar` component for ready-to-use UI.
-- 🪶 **Lightweight Footprint**: Small bundle size with a pluggable adapter system (defaults to Day.js).
+- 🪶 **Lightweight Footprint**: Small bundle size keeps date selection lean in React apps.
 - 🛡️ **Type-safe**: Built 100% in TypeScript with comprehensive interfaces.
 - 🎨 **Fully Customizable**: Style everything via Tailwind CSS or custom class names with state deep merging.
 - 🌍 **Localized**: Full internationalization support with custom translations and `firstDayOfWeek` control.
@@ -24,25 +24,25 @@ A modular, lightweight, and type-safe React datepicker library. Whether you need
 
 ## Installation
 
-Install `react-modular-datepicker` and `dayjs` using your package manager of choice:
+Install `react-modular-datepicker` using your package manager of choice:
 
 ```bash tab="npm"
-npm install react-modular-datepicker dayjs
+npm install react-modular-datepicker
 ```
 
 ```bash tab="pnpm"
-pnpm add react-modular-datepicker dayjs
+pnpm add react-modular-datepicker
 ```
 
 ```bash tab="yarn"
-yarn add react-modular-datepicker dayjs
+yarn add react-modular-datepicker
 ```
 
 ```bash tab="bun"
-bun add react-modular-datepicker dayjs
+bun add react-modular-datepicker
 ```
 
-> **Note on Peer Dependencies**: `dayjs` is configured as an optional peer dependency. By default, `react-modular-datepicker` uses the built-in `DayjsAdapter`. If you use another library (such as `date-fns`), you can pass a custom `DateAdapter` to the `adapter` prop without needing `dayjs`.
+> **Note**: Day.js is installed as a dependency of `react-modular-datepicker`. The public API continues to accept and return native JavaScript `Date` values.
 
 ---
 
@@ -73,4 +73,4 @@ export function QuickStartExample() {
 
 - Explore [Core Concepts](/docs/core-concepts/architecture) to learn about `useDates` and the component architecture.
 - Check out the [API Reference](/docs/api-reference/calendar) for complete component and hook options.
-- Browse [Recipes](/docs/recipes/basic) for interactive demos of range selection, custom styling, localization, forms, and custom adapters.
+- Browse [Recipes](/docs/recipes/basic) for interactive demos of range selection, custom styling, localization, forms, and headless use.

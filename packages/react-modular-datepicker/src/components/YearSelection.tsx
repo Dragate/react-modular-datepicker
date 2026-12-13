@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import { CalendarClassNames, DateAdapter } from '../types';
+import dayjs from '../dayjs';
+import { CalendarClassNames } from '../types';
 
 interface YearSelectionProps {
   year: number;
   minDate?: Date | null;
   maxDate?: Date | null;
-  adapter: DateAdapter;
   onYearSelect: (year: number) => void;
   classNames?: CalendarClassNames;
 }
@@ -15,7 +15,6 @@ export const YearSelection: React.FC<YearSelectionProps> = ({
   year,
   minDate,
   maxDate,
-  adapter,
   onYearSelect,
   classNames,
 }) => {
@@ -23,8 +22,8 @@ export const YearSelection: React.FC<YearSelectionProps> = ({
   const [focusedYear, setFocusedYear] = useState<number>(year);
   const buttonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
 
-  const startYear = minDate ? adapter.get(adapter.date(minDate), 'year') : year - 50;
-  const endYear = maxDate ? adapter.get(adapter.date(maxDate), 'year') : year + 50;
+  const startYear = minDate ? dayjs(minDate).year() : year - 50;
+  const endYear = maxDate ? dayjs(maxDate).year() : year + 50;
   const years: number[] = [];
   for (let y = startYear; y <= endYear; y++) {
     years.push(y);

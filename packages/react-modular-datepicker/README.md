@@ -12,10 +12,10 @@ A modular, lightweight, and type-safe React datepicker library. Whether you need
 ## Features
 
 - 🏗️ **Headless & Modular**: Use the `useDates` hook for complete control over your UI, or the `Calendar` component for a ready-to-use setup.
-- 🪶 **Lightweight**: Small footprint with a pluggable adapter system (defaults to Day.js).
+- 🪶 **Lightweight**: Small footprint keeps date selection lean in React apps.
 - 🛡️ **Type-safe**: Written in TypeScript for a great developer experience.
 - 🎨 **Fully Customizable**: Style everything via Tailwind CSS or custom class names.
-- 🌍 **Localized**: Easy internationalization support with `dayjs` or custom adapters.
+- 🌍 **Localized**: Custom translations and control over the first day of the week.
 - ⚡ **Feature-rich**: Single, multiple, and range selection modes, min/max dates, disabled dates, and more.
 
 ---
@@ -23,14 +23,14 @@ A modular, lightweight, and type-safe React datepicker library. Whether you need
 ## Installation
 
 ```bash
-npm install react-modular-datepicker dayjs
+npm install react-modular-datepicker
 # or
-pnpm add react-modular-datepicker dayjs
+pnpm add react-modular-datepicker
 # or
-yarn add react-modular-datepicker dayjs
+yarn add react-modular-datepicker
 ```
 
-> **Note**: `dayjs` is an optional peer dependency used as the default date adapter. You can also implement a custom `DateAdapter` (e.g., using `date-fns` or Luxon).
+> **Note**: Day.js is installed automatically as a dependency. The component accepts and returns native JavaScript `Date` values.
 
 ---
 

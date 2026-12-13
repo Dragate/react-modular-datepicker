@@ -1,6 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
-import type { CalendarClassNames, DateAdapter, DateObj } from '../types';
+import dayjs from '../dayjs';
+import type { CalendarClassNames, DateObj } from '../types';
 
 interface DayProps {
   dateObj: DateObj | null;
@@ -8,7 +9,6 @@ interface DayProps {
   dayProps?: Record<string, unknown>;
   classNames?: CalendarClassNames;
   tabIndex?: number;
-  adapter?: DateAdapter;
   locale?: string;
   onKeyDown?: (e: React.KeyboardEvent, dateObj: DateObj) => void;
   onFocus?: (dateObj: DateObj) => void;
@@ -21,7 +21,6 @@ export const Day: React.FC<DayProps> = ({
   dayProps,
   classNames,
   tabIndex = -1,
-  adapter,
   locale,
   onKeyDown,
   onFocus,
@@ -67,9 +66,8 @@ export const Day: React.FC<DayProps> = ({
     .map(m => (dayClasses as Record<string, string | undefined> | undefined)?.[m] || m)
     .filter(Boolean);
 
-  const formattedDateLabel = adapter
-    ? adapter.format(adapter.date(date), 'dddd, MMMM D, YYYY', locale)
-    : date.toDateString();
+  const formattedDateLabel = (locale ? dayjs(date).locale(locale) : dayjs(date))
+    .format('dddd, MMMM D, YYYY');
 
   const isSelected = !!(selected || isRangeStart || isRangeEnd);
 

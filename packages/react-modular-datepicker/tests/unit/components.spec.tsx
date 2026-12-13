@@ -7,14 +7,13 @@ import {
   MonthSelection,
   YearSelection,
   getCalendars,
-  defaultAdapter,
   DateObj,
   getDefaults,
 } from 'react-modular-datepicker';
 
 describe('CalendarHeader Component', () => {
   const baseDate = new Date(2025, 4, 15); // May 2025
-  const translations = getDefaults(defaultAdapter, 'en');
+  const translations = getDefaults('en');
 
   test('renders single month header with interactive view and navigation buttons', () => {
     const container = document.createElement('div');
@@ -26,7 +25,6 @@ describe('CalendarHeader Component', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -82,7 +80,6 @@ describe('CalendarHeader Component', () => {
       monthsToDisplay: 3,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -114,7 +111,6 @@ describe('CalendarHeader Component', () => {
       monthsToDisplay: 12,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -148,7 +144,6 @@ describe('CalendarHeader Component', () => {
       monthsToDisplay: 1,
       offset: 0,
       firstDayOfWeek: 0,
-      adapter: defaultAdapter,
       selectionMode: 'single',
     });
 
@@ -264,7 +259,7 @@ describe('Day Component', () => {
 });
 
 describe('MonthSelection Component', () => {
-  const monthNames = getDefaults(defaultAdapter, 'en').months;
+  const monthNames = getDefaults('en').months;
 
   test('renders 12 month buttons and handles month selection', () => {
     const container = document.createElement('div');
@@ -355,7 +350,6 @@ describe('YearSelection Component', () => {
           year={2025}
           minDate={new Date(2020, 0, 1)}
           maxDate={new Date(2030, 11, 31)}
-          adapter={defaultAdapter}
           onYearSelect={onYearSelect}
         />
       );

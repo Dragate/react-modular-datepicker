@@ -2,7 +2,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Code2,
-  Cpu,
+  Feather,
   Layers,
   Palette,
 } from 'lucide-react';
@@ -40,7 +40,7 @@ export default function HomePage() {
         {/* Hero Subtitle */}
         <p className="text-base sm:text-lg md:text-xl text-fd-muted-foreground mb-10 max-w-2xl leading-relaxed">
           Build date range pickers, single selection calendars, or headless custom layouts for React.
-          Customizable styling, single/range modes, and pluggable date adapters.
+          Customizable styling, single/range modes, and localized calendars.
         </p>
 
         {/* Call-to-action Buttons */}
@@ -88,7 +88,7 @@ export default function HomePage() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#c5a059]" />
-                <span>Day.js / Native adapters</span>
+                <span>Native Date API</span>
               </li>
             </ul>
           </div>
@@ -112,11 +112,11 @@ export default function HomePage() {
 
           <div className="p-6 rounded-2xl border border-fd-border/70 bg-fd-card/50 backdrop-blur-sm hover:border-[#c5a059]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#c5a059]/5">
             <div className="p-3 rounded-xl bg-[#c5a059]/10 text-[#c5a059] w-fit mb-4">
-              <Cpu className="w-6 h-6" />
+              <Feather className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Pluggable Adapters</h3>
+            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Lightweight Footprint</h3>
             <p className="text-sm text-fd-muted-foreground leading-relaxed">
-              Lightweight core footprint. Peer dependency on Day.js with simple interfaces to plug date-fns, Luxon, or native JS Date.
+              Small bundle size keeps date selection lean in React apps.
             </p>
           </div>
 

@@ -1,0 +1,23 @@
+---
+title: Date Handling
+description: Learn which date values the calendar accepts and how localization works.
+---
+
+# Date Handling
+
+`Calendar` and `useDates` accept native JavaScript `Date` values for selected dates, bounds, and disabled dates. Selection callbacks also return `Date` values.
+
+The library uses Day.js internally for date calculations and formatting. Day.js is installed with `react-modular-datepicker`; you do not need to configure a date adapter or install a separate date library to use the calendar.
+
+## Localization
+
+Pass a locale to `Calendar` to format accessible date labels and display localized month and weekday names:
+
+```tsx
+import 'dayjs/locale/fr';
+import { Calendar } from 'react-modular-datepicker';
+
+<Calendar locale="fr" />
+```
+
+If your package manager requires dependencies to be declared directly, add `dayjs` to your application before importing its locale files. You can also supply custom month and weekday names through the `translations` prop.

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | React Modular Datepicker',
     default: 'React Modular Datepicker - Headless & Modular React Calendar Component',
   },
-  description: 'A modular, lightweight, accessible, and type-safe React datepicker library. Customizable styling, single/range modes, headless useDates hook, and pluggable date adapters.',
+  description: 'A modular, lightweight, accessible, and type-safe React datepicker library. Customizable styling, single/range modes, localized calendars, and a headless useDates hook.',
   keywords: [
     'react',
     'datepicker',
@@ -31,7 +31,6 @@ export const metadata: Metadata = {
     'react-component',
     'useDates',
     'dayjs',
-    'date-fns',
     'modular-datepicker',
     'accessible-datepicker',
     'wai-aria',
