@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Code2, Palette, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, CalendarCheck2, CheckCircle2, Code2, Palette, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import ApiCodeExample from './api-code-example';
 import Demo from './demo';
@@ -88,13 +88,14 @@ export default function HomePage() {
             <li className="rounded-xl border border-fd-border bg-fd-card p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
-                  <Code2 aria-hidden="true" className="h-4 w-4" />
+                  <CalendarCheck2 aria-hidden="true" className="h-4 w-4" />
                 </span>
-                <h3 className="font-semibold text-fd-foreground">Lightweight Native Date API</h3>
+                <h3 className="font-semibold text-fd-foreground">Form-Ready, Controlled or Uncontrolled</h3>
               </div>
               <p className="mt-3 text-sm leading-6 text-fd-muted-foreground">
-                Public values use standard JavaScript <code>Date</code> objects.
-                Month names and weekdays follow the selected locale.
+                Drive selection with <code>selected</code> + <code>onChange</code>,
+                or drop it in uncontrolled with <code>defaultSelected</code> — and
+                control the visible month via <code>offset</code> when you need to.
               </p>
             </li>
 
