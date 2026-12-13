@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import clsx from 'clsx';
+import type { Dayjs } from 'dayjs';
 import dayjs from '../dayjs';
 import { getTranslations, Translations } from '../i18n';
 import { CalendarClassNames, DateObj } from '../types';
@@ -145,24 +146,23 @@ export const Calendar: React.FC<CalendarProps> = (props) => {
   const currentCalendar = calendars[0];
   const { month, year } = currentCalendar;
 
+  const applySelectedMonth = (targetMonth: Dayjs) => {
+    const baseMonth = dayjs(props.date || new Date()).startOf('month');
+    setSlideDirection(null);
+    setOffset(targetMonth.diff(baseMonth, 'month'));
+    setView('days');
+  };
+
   const handleMonthSelect = (newMonth: number) => {
     const currentMonth = dayjs(props.date || new Date()).year(year).month(month);
     const targetMonth = currentMonth.month(newMonth);
-    const baseMonth = dayjs(props.date || new Date()).startOf('month');
-    const newOffset = targetMonth.diff(baseMonth, 'month');
-    setSlideDirection(null);
-    setOffset(newOffset);
-    setView('days');
+    applySelectedMonth(targetMonth);
   };
 
   const handleYearSelect = (newYear: number) => {
     const currentMonth = dayjs(props.date || new Date()).year(year).month(month);
     const targetMonth = currentMonth.year(newYear);
-    const baseMonth = dayjs(props.date || new Date()).startOf('month');
-    const newOffset = targetMonth.diff(baseMonth, 'month');
-    setSlideDirection(null);
-    setOffset(newOffset);
-    setView('days');
+    applySelectedMonth(targetMonth);
   };
 
   const stepOffset = useDatesProps.monthsToDisplay || 1;

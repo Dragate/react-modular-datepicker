@@ -194,26 +194,22 @@ function createDateObj(
     const { selected, isRangeStart, isRangeEnd, isRangeBetween, isRangeHovering, isRangeActive } = isOutside
         ? { selected: false, isRangeStart: false, isRangeEnd: false, isRangeBetween: false, isRangeHovering: false, isRangeActive: false }
         : isSelected(selectedDates, date, selectionMode, hoveredDate);
-    const isToday = dayjs(date).isSame(dayjs(), 'day');
-    const isPrevMonth = isOutside && dayjs(date).isBefore(dayjs(date).startOf('month'));
-    const isNextMonth = isOutside && dayjs(date).isAfter(dayjs(date).endOf('month'));
+    const dateDay = dayjs(date);
+    const today = dayjs();
+    const isToday = dateDay.isSame(today, 'day');
 
     const defaultModifiers: Record<string, (d: Date, m: number, y: number) => boolean> = {
-        'rmd-day-today': (d: Date) =>
-            dayjs(d).isSame(dayjs(), 'day'),
-        'rmd-day-outside': (d: Date, m: number) =>
-            dayjs(d).month() !== m
+        'rmd-day-today': () => isToday,
+        'rmd-day-outside': (_d: Date, m: number) => dateDay.month() !== m
     };
     const mergedModifiers: Record<string, (d: Date, m: number, y: number) => boolean> = { ...defaultModifiers, ...modifiers };
 
     const activeModifiers = Object.keys(mergedModifiers).filter(key =>
-        mergedModifiers[key](date, month ?? dayjs(date).month(), year ?? dayjs(date).year())
+        mergedModifiers[key](date, month ?? dateDay.month(), year ?? dateDay.year())
     );
 
     if (isToday) activeModifiers.push('today');
     if (isOutside) activeModifiers.push('outside');
-    if (isPrevMonth) activeModifiers.push('prev-month');
-    if (isNextMonth) activeModifiers.push('next-month');
 
     return {
         date,
@@ -221,8 +217,8 @@ function createDateObj(
         modifiers: activeModifiers,
         selectable: isSelectable(minDate, maxDate, disabledDates, date),
         today: isToday,
-        prevMonth: isPrevMonth,
-        nextMonth: isNextMonth,
+        prevMonth: false,
+        nextMonth: false,
         isRangeStart,
         isRangeEnd,
         isRangeBetween,
@@ -333,8 +329,13 @@ function isSelected(
 
     const d = dayjs(date);
 
-    if (selectionMode === 'single' && selectedDates instanceof Date) {
-        return { selected: d.isSame(dayjs(selectedDates), 'day') };
+    if (selectionMode === 'single') {
+        const selectedDate = selectedDates instanceof Date
+            ? selectedDates
+            : Array.isArray(selectedDates) && selectedDates.length === 1
+                ? selectedDates[0]
+                : undefined;
+        return { selected: selectedDate ? d.isSame(dayjs(selectedDate), 'day') : false };
     }
 
     if (selectionMode === 'multiple' && Array.isArray(selectedDates)) {
@@ -381,10 +382,6 @@ function isSelected(
             isRangeHovering: isHovering,
             isRangeActive
         };
-    }
-
-    if (Array.isArray(selectedDates) && selectedDates.length === 1 && selectionMode === 'single') {
-        return { selected: d.isSame(dayjs(selectedDates[0]), 'day') };
     }
 
     return { selected: false };
