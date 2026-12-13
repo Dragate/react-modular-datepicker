@@ -12,8 +12,8 @@ const sellingPoints = [
 
 export default function HomePage() {
   return (
-    <main className="w-full flex-1">
-      <section className="relative overflow-hidden border-b border-fd-border/70 bg-white dark:bg-[#131316]">
+    <div className="w-full flex-1">
+      <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-fd-border/70 bg-white dark:bg-[#131316]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="bg-orb-1 absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#c5a059]/15 blur-3xl" />
           <div className="bg-orb-2 absolute -bottom-28 right-8 h-96 w-96 rounded-full bg-[#c5a059]/10 blur-3xl" />
@@ -22,7 +22,7 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
-            <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-fd-foreground sm:text-5xl lg:text-[3.25rem]">
+            <h1 id="hero-heading" className="max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-fd-foreground sm:text-5xl lg:text-[3.25rem]">
               Modular, Lightweight &amp; Type-Safe{' '}
               <span className="text-[#9a752f] dark:text-[#dfb760]">Datepicker</span>
             </h1>
@@ -47,13 +47,13 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/docs/"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#c5a059] px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#d2ad68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#c5a059] px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#d2ad68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#131316]"
               >
                 Get Started <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
                 href="/docs/recipes/basic"
-                className="inline-flex items-center gap-2 rounded-lg border border-fd-border bg-fd-card px-5 py-2.5 text-sm font-semibold text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
+                className="inline-flex items-center gap-2 rounded-lg border border-fd-border bg-fd-card px-5 py-2.5 text-sm font-semibold text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#131316]"
               >
                 <Code2 aria-hidden="true" className="h-4 w-4 text-[#9a752f] dark:text-[#dfb760]" />
                 Explore Demos and API
@@ -67,10 +67,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-fd-background">
+      <section aria-labelledby="features-heading" className="bg-fd-background">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
-            <h2 className="max-w-xl text-balance text-3xl font-semibold leading-tight tracking-tight text-fd-foreground sm:text-4xl">
+            <h2 id="features-heading" className="max-w-xl text-balance text-3xl font-semibold leading-tight tracking-tight text-fd-foreground sm:text-4xl">
               <span className="text-[#9a752f] dark:text-[#dfb760]">Ready</span> out of the box, fully{' '}
               <span className="text-[#9a752f] dark:text-[#dfb760]">customizable</span> inside.
             </h2>
@@ -84,8 +84,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <article className="rounded-xl border border-fd-border bg-fd-card p-5">
+          <ul className="flex flex-col gap-4 lg:col-span-5">
+            <li className="rounded-xl border border-fd-border bg-fd-card p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
                   <Code2 aria-hidden="true" className="h-4 w-4" />
@@ -96,9 +96,9 @@ export default function HomePage() {
                 Public values use standard JavaScript <code>Date</code> objects.
                 Month names and weekdays follow the selected locale.
               </p>
-            </article>
+            </li>
 
-            <article className="rounded-xl border border-fd-border bg-fd-card p-5">
+            <li className="rounded-xl border border-fd-border bg-fd-card p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
                   <Palette aria-hidden="true" className="h-4 w-4" />
@@ -111,9 +111,9 @@ export default function HomePage() {
                 Target semantic states like <code>.rmd-day-selected</code> and{' '}
                 <code>.rmd-day-range-between</code>, or override the CSS variables.
               </p>
-            </article>
+            </li>
 
-            <article className="rounded-xl border border-fd-border bg-fd-card p-5">
+            <li className="rounded-xl border border-fd-border bg-fd-card p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#c5a059]/10 text-[#8a682b] dark:text-[#dfb760]">
                   <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
@@ -125,10 +125,10 @@ export default function HomePage() {
                 <code>disabledDates</code>, add custom <code>modifiers</code>, or
                 render multi-month and yearly layouts.
               </p>
-            </article>
-          </div>
+            </li>
+          </ul>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

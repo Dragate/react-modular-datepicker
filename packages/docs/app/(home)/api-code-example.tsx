@@ -33,7 +33,7 @@ export default function ApiCodeExample() {
             type="button"
             aria-pressed={example === value}
             onClick={() => setExample(value)}
-            className={`rounded-md px-3 py-1.5 font-mono text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfb760] ${
+            className={`cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfb760] ${
               example === value
                 ? 'bg-white/10 text-white'
                 : 'text-neutral-400 hover:text-white'
@@ -43,7 +43,11 @@ export default function ApiCodeExample() {
           </button>
         ))}
       </div>
-      <pre aria-live="polite" className="overflow-x-auto p-4 text-xs leading-6 text-neutral-100 sm:text-[13px]"><code>{examples[example]}</code></pre>
+      <pre
+        tabIndex={0}
+        aria-label={example === 'calendar' ? 'Calendar component example' : 'useDates hook example'}
+        className="overflow-x-auto p-4 text-xs leading-6 text-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#dfb760] sm:text-[13px]"
+      ><code>{examples[example]}</code></pre>
     </div>
   );
 }

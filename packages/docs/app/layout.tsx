@@ -9,6 +9,10 @@ const inter = Inter({
   subsets: ['latin'],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#c5a059",
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://react-modular-datepicker.vercel.app'),
   applicationName: 'React Modular Datepicker',
@@ -61,14 +65,36 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#c5a059",
-}
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'React Modular Datepicker',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  url: 'https://react-modular-datepicker.vercel.app',
+  description:
+    'A modular, lightweight, accessible, and type-safe React datepicker library with customizable styling, single/multiple/range modes, localized calendars, and a headless useDates hook.',
+  license: 'https://opensource.org/licenses/MIT',
+  creator: {
+    '@type': 'Person',
+    url: 'https://www.spidfair.com',
+  },
+  sameAs: [
+    'https://github.com/Dragate/react-modular-datepicker',
+    'https://www.npmjs.com/package/react-modular-datepicker',
+  ],
+};
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         <RootProvider>{children}</RootProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && <SpeedInsights />}

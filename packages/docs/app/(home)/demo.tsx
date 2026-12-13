@@ -56,7 +56,7 @@ export default function Demo() {
       : `${multiple.length} ${multiple.length === 1 ? 'date' : 'dates'} selected`;
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-fd-border bg-fd-card p-4 text-fd-foreground shadow-sm dark:bg-[#1b1b1f] sm:p-5 lg:max-w-none">
+    <section aria-label="Interactive calendar demo" className="mx-auto w-full max-w-md rounded-2xl border border-fd-border bg-fd-card p-4 text-fd-foreground shadow-sm dark:bg-[#1b1b1f] sm:p-5 lg:max-w-none">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="Selection mode" className="inline-flex items-center gap-1 rounded-lg bg-fd-muted/70 p-1 dark:bg-[#141417]">
           {(['range', 'single', 'multiple'] as const).map((mode) => (
@@ -65,7 +65,7 @@ export default function Demo() {
               type="button"
               aria-pressed={selectionMode === mode}
               onClick={() => setSelectionMode(mode)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${
                 selectionMode === mode
                   ? 'bg-white text-fd-foreground shadow-sm dark:bg-[#2a2a31]'
                   : 'text-fd-muted-foreground hover:text-fd-foreground'
@@ -78,7 +78,7 @@ export default function Demo() {
         <button
           type="button"
           onClick={resetCalendar}
-          className="rounded-md px-2 py-1.5 text-xs font-medium text-fd-muted-foreground transition hover:bg-fd-accent hover:text-fd-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+          className="cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium text-fd-muted-foreground transition hover:bg-fd-accent hover:text-fd-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
         >
           Reset today
         </button>
@@ -131,10 +131,10 @@ export default function Demo() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-fd-border pt-4 text-xs">
         <span className="font-medium text-fd-muted-foreground">Selected</span>
-        <span aria-live="polite" className="font-mono tabular-nums text-fd-foreground">
+        <output aria-live="polite" aria-atomic="true" className="font-mono tabular-nums text-fd-foreground">
           {selectedSummary}
-        </span>
+        </output>
       </div>
-    </div>
+    </section>
   );
 }
