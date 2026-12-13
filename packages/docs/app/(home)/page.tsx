@@ -2,7 +2,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Code2,
-  Cpu,
+  Feather,
   Layers,
   Palette,
 } from 'lucide-react';
@@ -112,11 +112,11 @@ export default function HomePage() {
 
           <div className="p-6 rounded-2xl border border-fd-border/70 bg-fd-card/50 backdrop-blur-sm hover:border-[#c5a059]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#c5a059]/5">
             <div className="p-3 rounded-xl bg-[#c5a059]/10 text-[#c5a059] w-fit mb-4">
-              <Cpu className="w-6 h-6" />
+              <Feather className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Day.js Date Handling</h3>
+            <h3 className="font-bold text-lg mb-2 text-fd-card-foreground">Lightweight Footprint</h3>
             <p className="text-sm text-fd-muted-foreground leading-relaxed">
-              Date calculations and formatting use Day.js while the public API accepts native JavaScript Date values.
+              Small bundle size keeps date selection lean in React apps.
             </p>
           </div>
 

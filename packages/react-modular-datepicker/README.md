@@ -12,10 +12,10 @@ A modular, lightweight, and type-safe React datepicker library. Whether you need
 ## Features
 
 - 🏗️ **Headless & Modular**: Use the `useDates` hook for complete control over your UI, or the `Calendar` component for a ready-to-use setup.
-- 🪶 **Lightweight**: Small footprint with date calculations powered by Day.js.
+- 🪶 **Lightweight**: Small footprint keeps date selection lean in React apps.
 - 🛡️ **Type-safe**: Written in TypeScript for a great developer experience.
 - 🎨 **Fully Customizable**: Style everything via Tailwind CSS or custom class names.
-- 🌍 **Localized**: Easy internationalization support with Day.js locales and custom translations.
+- 🌍 **Localized**: Custom translations and control over the first day of the week.
 - ⚡ **Feature-rich**: Single, multiple, and range selection modes, min/max dates, disabled dates, and more.
 
 ---

@@ -5,47 +5,52 @@ description: Complete options and return signature for the headless useDates hoo
 
 # `useDates` Hook API
 
-The `useDates` hook is the core headless logic controller for grid generation, selection tracking, navigation offsets, and date calculations.
+`useDates` generates calendar data and provides selection and navigation helpers without rendering UI. Its props are defined by the exported `UseDatesProps` interface.
 
----
+## Parameters
 
-## Parameters: `UseDatesProps`
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `date` | `Date` | `new Date()` | Reference date used to generate the displayed month or months. |
+| `selected` | `Date \| Date[] \| { start?: Date; end?: Date } \| null` | `undefined` | Controlled selection. Supplying this prop, including `null`, makes selection controlled. |
+| `defaultSelected` | `Date \| Date[] \| { start?: Date; end?: Date } \| null` | `null` | Initial selection when `selected` is omitted. |
+| `selectionMode` | `'single' \| 'range' \| 'multiple'` | `'single'` | Determines selection behavior and the value passed to `onChange`. |
+| `onChange` | `(selected: Date \| Date[] \| { start?: Date; end?: Date } \| null) => void` | `undefined` | Called with the updated selection after a date is selected. |
+| `onDateSelected` | `(dateObj: DateObj, event: E) => void` | `undefined` | Called when a date cell is selected. `E` is the hook's event type parameter. |
+| `minDate` | `Date` | `undefined` | Earliest selectable date. |
+| `maxDate` | `Date` | `undefined` | Latest selectable date. |
+| `disabledDates` | `Date[]` | `undefined` | Specific dates that cannot be selected. |
+| `monthsToDisplay` | `number` | `1` | Number of month calendars to generate. |
+| `firstDayOfWeek` | `number` | `0` | First weekday, where `0` is Sunday and `6` is Saturday. |
+| `offset` | `number` | `undefined` | Controlled month offset from `date`. Update it in response to `onOffsetChanged` to reflect navigation. |
+| `onOffsetChanged` | `(newOffset: number) => void` | no-op | Called when navigation changes the offset. |
+| `onMonthChange` | `(dates: Date[]) => void` | `undefined` | Called on navigation with the first day of each displayed month. |
+| `onYearChange` | `(date: Date) => void` | `undefined` | Called on navigation with the first day of the first displayed month. It currently runs for every offset change, including month changes within the same year. |
+| `modifiers` | `Record<string, (date: Date, month: number, year: number) => boolean>` | `undefined` | Rules that add named modifier states to matching date cells. |
 
-Accepts all selection and boundary props supported by `Calendar` (except layout props `classNames`, `locale`, `translations`), plus:
+`E` defaults to `React.SyntheticEvent` and must have an optional `defaultPrevented` property. The `Calendar` component accepts these same hook props in addition to its layout props; see the [`Calendar` reference](./calendar).
 
-- `onDateSelected`: `(dateObj: DateObj, event: React.SyntheticEvent) => void`
-- `onOffsetChanged`: `(newOffset: number) => void`
-- `modifiers`: `Record<string, (date: Date, month: number, year: number) => boolean>`
+## Return values
 
----
-
-## Return Signature
-
-```typescript
+```tsx
 const {
   calendars,
   getDateProps,
   getBackProps,
   getForwardProps,
   setOffset,
-  activeMonth,
-  activeYear,
 } = useDates(props);
 ```
 
-### Returned Properties
+| Value | Description |
+| :--- | :--- |
+| `calendars` | Array of exported `Calendar` objects. Each includes `firstDayOfMonth`, `lastDayOfMonth`, `month`, `year`, and a `weeks` matrix of `DateObj` values or `null` padding cells. |
+| `getDateProps({ dateObj, ...props })` | Returns props for a date-cell control, including click and hover handlers, `disabled`, `aria-pressed`, and `role="button"`. Additional props and event handlers are forwarded. |
+| `getBackProps({ offset?, calendars?, ...props }?)` | Returns previous-navigation props, including an `onClick` handler and a `disabled` state when `minDate` prevents navigation. The navigation step defaults to one month. |
+| `getForwardProps({ offset?, calendars?, ...props }?)` | Returns next-navigation props, including an `onClick` handler and a `disabled` state when `maxDate` prevents navigation. The navigation step defaults to one month. |
+| `setOffset(newOffset)` | Sets or requests a navigation offset. When `offset` is controlled, handle `onOffsetChanged` and pass the new value back through `offset`. |
 
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `calendars` | `CalendarSheet[]` | Array of generated month sheet objects containing weeks and date cells. |
-| `getDateProps` | `(options: { dateObj: DateObj }) => ButtonProps` | Returns accessibility, click handler, and mouse enter props for a day cell. |
-| `getBackProps` | `() => ButtonProps` | Returns click handler and disability props for navigation back. |
-| `getForwardProps` | `() => ButtonProps` | Returns click handler and disability props for navigation forward. |
-| `setOffset` | `(offset: number) => void` | Directly sets month navigation offset. |
-
----
-
-## Headless Example
+## Headless example
 
 ```tsx
 import { useDates } from 'react-modular-datepicker';
@@ -55,15 +60,20 @@ function HeadlessGrid() {
     selectionMode: 'single',
   });
 
+  const calendar = calendars[0];
+  if (!calendar) return null;
+
   return (
     <div className="grid grid-cols-7 gap-1">
-      {calendars[0].weeks.flat().map((dateObj, i) => (
+      {calendar.weeks.flat().map((dateObj, index) =>
         dateObj ? (
-          <button key={i} {...getDateProps({ dateObj })}>
+          <button key={index} {...getDateProps({ dateObj })}>
             {dateObj.date.getDate()}
           </button>
-        ) : <div key={i} />
-      ))}
+        ) : (
+          <div key={index} />
+        ),
+      )}
     </div>
   );
 }

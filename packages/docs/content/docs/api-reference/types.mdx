@@ -1,20 +1,24 @@
 ---
 title: Types Reference
-description: Essential TypeScript types and interfaces exported by react-modular-datepicker.
+description: TypeScript types and interfaces exported by react-modular-datepicker.
 ---
 
 # Types Reference
 
-`react-modular-datepicker` exports TypeScript interfaces for date objects, class names, and translations.
+The package exports the types below, plus `UseDatesProps`. See the [`useDates` API reference](./use-dates) for the hook props.
 
----
+## `SelectionMode`
+
+```typescript
+type SelectionMode = 'single' | 'range' | 'multiple';
+```
 
 ## `DateObj`
 
-Represents an individual day cell in the calendar grid.
+Represents a date cell in the calendar grid. `modifiers` is an optional list of matching modifier names.
 
 ```typescript
-export interface DateObj {
+interface DateObj {
   date: Date;
   selected: boolean;
   selectable: boolean;
@@ -26,37 +30,35 @@ export interface DateObj {
   isRangeBetween?: boolean;
   isRangeHovering?: boolean;
   isRangeActive?: boolean;
-  modifiers: string[];
+  modifiers?: string[];
 }
 ```
 
----
+## `Calendar`
 
-## `CalendarSheet`
-
-Represents a single month sheet in the calendar view.
+Represents a generated month calendar. `month` is zero-indexed, following JavaScript's `Date#getMonth()` convention.
 
 ```typescript
-export interface CalendarSheet {
-  month: number; // 0 - 11
+interface Calendar {
+  firstDayOfMonth: Date;
+  lastDayOfMonth: Date;
+  month: number;
   year: number;
   weeks: (DateObj | null)[][];
 }
 ```
 
----
+## `DayClassNames` and `CalendarClassNames`
 
-## `CalendarClassNames` & `DayClassNames`
+Use `DayClassNames` for the date-cell states under `CalendarClassNames.day`. Other `CalendarClassNames` properties target calendar layout elements.
 
 ```typescript
-export interface DayClassNames {
-  cell?: string;
+interface DayClassNames {
   day?: string;
-  unselected?: string;
   selected?: string;
-  today?: string;
+  unselected?: string;
   disabled?: string;
-  outside?: string;
+  empty?: string;
   rangeStart?: string;
   rangeEnd?: string;
   rangeBetween?: string;
@@ -64,23 +66,49 @@ export interface DayClassNames {
   [key: string]: string | undefined;
 }
 
-export interface CalendarClassNames {
+interface CalendarClassNames {
   root?: string;
+  header?: string;
+  headerMultiMonth?: string;
   calendarsContainer?: string;
-  calendarHeader?: string;
-  monthYearLabel?: string;
-  monthYearSelect?: string;
+  calendarContainer?: string;
+  navButtonSlotStart?: string;
+  navButtonSlotEnd?: string;
+  headerTitleContainer?: string;
+  weekdayGrid?: string;
+  weekday?: string;
+  daysGrid?: string;
+  footer?: string;
   navButton?: string;
-  weekdaysHeader?: string;
-  weekdayCell?: string;
-  weeksContainer?: string;
-  weekRow?: string;
+  navButtonHidden?: string;
+  monthYearContainer?: string;
+  monthYearLabel?: string;
+  monthYearButton?: string;
   day?: DayClassNames;
-  monthSelectionRoot?: string;
-  monthSelectionGrid?: string;
-  monthSelectionCell?: string;
-  yearSelectionRoot?: string;
-  yearSelectionList?: string;
-  yearSelectionItem?: string;
+  monthsGrid?: string;
+  monthButton?: string;
+  monthButtonSelected?: string;
+  monthButtonUnselected?: string;
+  yearsGrid?: string;
+  yearButton?: string;
+  yearButtonSelected?: string;
+  yearButtonUnselected?: string;
+}
+```
+
+`DayClassNames` also accepts custom modifier keys through its string index signature.
+
+## `Translations`
+
+`Translations` describes the complete translation object. The `Calendar` component accepts `Partial<Translations>`, so you can override only the labels you need.
+
+```typescript
+interface Translations {
+  months: string[];
+  weekdays: string[];
+  back: string;
+  forward: string;
+  selectMonth?: string;
+  selectYear?: string;
 }
 ```

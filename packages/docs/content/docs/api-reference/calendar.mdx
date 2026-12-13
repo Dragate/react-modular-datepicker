@@ -5,49 +5,67 @@ description: Complete props and API reference for the Calendar component.
 
 # `Calendar` Component API
 
-The `<Calendar />` component renders a full datepicker UI with single, multiple, or range selection modes.
+`<Calendar />` renders the calendar UI and accepts the selection, date-boundary, and navigation props from [`useDates`](./use-dates), along with its layout props below.
 
----
+## Selection values
 
-## Props Reference
+The value passed to `selected`, `defaultSelected`, and `onChange` depends on `selectionMode`:
+
+- `single`: one `Date` or `null`.
+- `multiple`: an array of `Date` values.
+- `range`: an object with optional `start` and `end` dates. The first click begins a range and the second completes it; the dates are ordered chronologically, even if the second click is earlier.
+
+Pass `selected` to control the selection. If `selected` is omitted, `defaultSelected` supplies the initial selection and the calendar manages subsequent changes internally.
+
+## Props reference
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `date` | `Date` | `new Date()` | Initial date/sheet context. |
-| `selected` | `Date \| Date[] \| { start?: Date; end?: Date }` | `undefined` | Currently selected date value. |
-| `selectionMode` | `'single' \| 'range' \| 'multiple'` | `'single'` | Date selection behavior. |
-| `onChange` | `(selected: any) => void` | `undefined` | Callback invoked on date selection changes. |
-| `minDate` | `Date` | `undefined` | Earliest selectable date bound. |
-| `maxDate` | `Date` | `undefined` | Latest selectable date bound. |
-| `disabledDates` | `Date[]` | `undefined` | Array of specific dates to disable. |
-| `monthsToDisplay` | `number` | `1` | Number of concurrent month sheets to display. |
-| `firstDayOfWeek` | `number` | `0` | Starting day of the week (0 = Sunday, 1 = Monday). |
-| `classNames` | `CalendarClassNames` | `undefined` | Custom CSS class overrides. |
-| `locale` | `string` | `undefined` | Locale string for date formatting. |
-| `translations` | `Partial<Translations>` | `undefined` | Custom month and weekday name translations. |
-| `header` | `React.ReactNode` | `undefined` | Custom header content placed above month sheet headers. |
-| `footer` | `React.ReactNode` | `undefined` | Custom footer content placed below calendar sheets. |
-| `onMonthChange` | `(dates: Date[]) => void` | `undefined` | Callback fired when month navigation occurs, providing an array of the first day of each displayed month. |
-| `getDayProps` | `(dateObj: DateObj) => Record<string, any>` | `undefined` | Function to return custom props/attributes (e.g. `data-tooltip`) for day buttons. |
-| `modifiers` | `Record<string, (date: Date, month: number, year: number) => boolean>` | `undefined` | Custom modifier rules. |
+| `date` | `Date` | `new Date()` | Reference date used to determine the displayed month or months. Changing it resets the navigation offset when `offset` is uncontrolled. |
+| `selected` | `Date \| Date[] \| { start?: Date; end?: Date } \| null` | `undefined` | Controlled selection. The value shape depends on `selectionMode`. |
+| `defaultSelected` | `Date \| Date[] \| { start?: Date; end?: Date } \| null` | `null` | Initial selection for uncontrolled use. |
+| `selectionMode` | `'single' \| 'range' \| 'multiple'` | `'single'` | Determines the selection behavior and `onChange` value shape. |
+| `onChange` | `(selected: Date \| Date[] \| { start?: Date; end?: Date } \| null) => void` | `undefined` | Called with the updated selection after a date is selected. |
+| `onDateSelected` | `(dateObj: DateObj, event: React.SyntheticEvent) => void` | `undefined` | Called when a date cell is selected. |
+| `minDate` | `Date` | `undefined` | Earliest selectable date. |
+| `maxDate` | `Date` | `undefined` | Latest selectable date. |
+| `disabledDates` | `Date[]` | `undefined` | Specific dates that cannot be selected. |
+| `monthsToDisplay` | `number` | `1` | Number of month calendars to display. |
+| `firstDayOfWeek` | `number` | `0` | First weekday, where `0` is Sunday and `6` is Saturday. |
+| `offset` | `number` | `undefined` | Controlled month offset from `date`. When provided, update it in response to `onOffsetChanged` to reflect navigation. |
+| `onOffsetChanged` | `(newOffset: number) => void` | no-op | Called when calendar navigation changes the offset. |
+| `onMonthChange` | `(dates: Date[]) => void` | `undefined` | Called on navigation with the first day of each displayed month. |
+| `onYearChange` | `(date: Date) => void` | `undefined` | Called on navigation with the first day of the first displayed month. It currently runs for every offset change, including month changes within the same year. |
+| `modifiers` | `Record<string, (date: Date, month: number, year: number) => boolean>` | `undefined` | Rules that add named modifier states to matching date cells. |
+| `classNames` | `CalendarClassNames` | `undefined` | Custom classes for calendar elements and date-cell states. |
+| `locale` | `string` | `undefined` | Locale used for month names, weekday names, and accessible date labels. Import the corresponding Day.js locale before using it. |
+| `translations` | `Partial<Translations>` | `undefined` | Overrides for month names, weekday names, and calendar navigation labels. |
+| `header` | `React.ReactNode \| ((props: HeaderProps) => React.ReactNode)` | `undefined` | Content or a render function for content above the month calendars. The render function receives calendar data, navigation helpers, view controls, labels, and class names. `HeaderProps` is inferred and is not exported from the package root. |
+| `footer` | `React.ReactNode` | `undefined` | Content rendered below the month calendars. |
+| `getDayProps` | `(dateObj: DateObj) => Record<string, unknown>` | `undefined` | Returns additional props or attributes for a date cell, such as a `data-tooltip` attribute. This does not replace the date-cell renderer. |
 
----
+`CalendarClassNames`, `DateObj`, and `Translations` are exported by `react-modular-datepicker`. The hook props and return values are documented in the [`useDates` reference](./use-dates).
 
-## Example Usage
+## Example
 
 ```tsx
 import { useState } from 'react';
 import { Calendar } from 'react-modular-datepicker';
+import 'react-modular-datepicker/dist/index.css';
 
 export function CalendarExample() {
-  const [range, setRange] = useState({});
+  const [range, setRange] = useState<{ start?: Date; end?: Date }>({});
 
   return (
     <Calendar
       selectionMode="range"
       monthsToDisplay={2}
       selected={range}
-      onChange={(r) => setRange(r)}
+      onChange={(value) => {
+        if (value && !Array.isArray(value) && !(value instanceof Date)) {
+          setRange(value);
+        }
+      }}
     />
   );
 }
